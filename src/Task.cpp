@@ -7,127 +7,128 @@
 Task::Task() : id(0), priority(1), completed(false) {
 }
 
-Task::Task(int id,
-           const std::string& title,
-           const std::string& description,
-           int priority,
-           const std::string& deadline,
-           bool completed)
-    : id(id),
-      title(title),
-      description(description),
-      priority(priority),
-      deadline(deadline),
-      completed(completed) {
+Task::Task(int id, // конструктор с параметрами, прием id
+           const std::string& title, // прием названия по ссылке
+           const std::string& description, // прием описания по ссылке
+           int priority, // прием приоритета задачи
+           const std::string& deadline, // прием срока выполнения
+           bool completed) // прием статуса выполнения
+    : id(id), // запись аргумента id в поле класса
+      title(title), // запись названия в поле класса
+      description(description), // запись описания в поле класса
+      priority(priority), // запись приоритета в поле класса
+      deadline(deadline), // запись срока в поле класса
+      completed(completed) { // запись статуса и открытие тела
+} // пустое тело конструктора
+
+int Task::getId() const { // геттер id (константный)
+    return id; // возврат значения id
 }
 
-int Task::getId() const {
-    return id;
+const std::string& Task::getTitle() const { // геттер названия (без копирования)
+    return title; // возврат названия
 }
 
-const std::string& Task::getTitle() const {
-    return title;
+const std::string& Task::getDescription() const { // геттер описания (по ссылке)
+    return description; // возврат описания
 }
 
-const std::string& Task::getDescription() const {
-    return description;
+int Task::getPriority() const { // геттер приоритета
+    return priority; // возврат приоритета
 }
 
-int Task::getPriority() const {
-    return priority;
+const std::string& Task::getDeadline() const { // геттер срока (по ссылке)
+    return deadline; // возврат дедлайна
 }
 
-const std::string& Task::getDeadline() const {
-    return deadline;
+bool Task::isCompleted() const { // геттер статуса выполнения
+    return completed; // возврат флага готовности
 }
 
-bool Task::isCompleted() const {
-    return completed;
+void Task::setId(int newId) { // сеттер id
+    id = newId; // перезапись id
 }
 
-void Task::setId(int newId) {
-    id = newId;
+void Task::setTitle(const std::string& newTitle) { // сеттер названия
+    title = newTitle; // перезапись названия
 }
 
-void Task::setTitle(const std::string& newTitle) {
-    title = newTitle;
+void Task::setDescription(const std::string& newDescription) { // сеттер описания
+    description = newDescription; // перезапись описания
 }
 
-void Task::setDescription(const std::string& newDescription) {
-    description = newDescription;
+void Task::setPriority(int newPriority) { // сеттер приоритета
+    if (newPriority >= 1 && newPriority <= 3) { // валидация: диапазон от 1 до 3
+        priority = newPriority; // запись, если число корректно
+    } // если некорректно — старый приоритет не изменится
 }
 
-void Task::setPriority(int newPriority) {
-    if (newPriority >= 1 && newPriority <= 3) {
-        priority = newPriority;
-    }
+void Task::setDeadline(const std::string& newDeadline) { // сеттер срока
+    deadline = newDeadline; // перезапись дедлайна
 }
 
-void Task::setDeadline(const std::string& newDeadline) {
-    deadline = newDeadline;
-}
-
-void Task::setCompleted(bool newCompleted) {
-    completed = newCompleted;
+void Task::setCompleted(bool newCompleted) { // сеттер статуса
+    completed = newCompleted; // перезапись статуса
 }
 
 void Task::markCompleted() {
     completed = true;
 }
 
-std::string Task::toString() const {
-    std::ostringstream output;
-    output << "ID: " << id << "\n"
-           << "Название: " << title << "\n"
-           << "Описание: " << description << "\n"
-           << "Приоритет: " << priorityToString(priority) << "\n"
-           << "Срок: " << deadline << "\n"
-           << "Статус: " << (completed ? "выполнена" : "не выполнена") << "\n";
-    return output.str();
+std::string Task::toString() const { // красивый вывод задачи
+    std::ostringstream output; // строковый поток вывода
+    output << "ID: " << id << "\n" // пишем id
+           << "Title: " << title << "\n" // пишем название
+           << "Description: " << description << "\n" // пишем описание
+           << "Priority: " << priorityToString(priority) << "\n" // пишем текст приоритета
+           << "Deadline: " << deadline << "\n" // пишем дедлайн
+           << "Status: " << (completed ? "completed" : "incomplete") << "\n"; // тернарник для статуса
+    return output.str(); // конвертируем поток в обычную строку
 }
 
-std::string Task::serialize() const {
-    std::ostringstream output;
-    output << id << "|"
-           << title << "|"
-           << description << "|"
-           << priority << "|"
-           << deadline << "|"
-           << (completed ? 1 : 0);
-    return output.str();
+std::string Task::serialize() const { // перевод задачи в формат для файла
+    std::ostringstream output; // строковый поток
+    output << id << "|" // пишем id и разделитель
+           << title << "|" // пишем название и разделитель
+           << description << "|" // пишем описание и разделитель
+           << priority << "|" // пишем числовой приоритет
+           << deadline << "|" // пишем дедлайн
+           << (completed ? 1 : 0); // пишем 1 (если готова) или 0
+    return output.str(); // возврат строки для записи в файл
 }
 
-Task Task::deserialize(const std::string& line) {
-    std::vector<std::string> parts;
-    std::stringstream stream(line);
-    std::string part;
+Task Task::deserialize(const std::string& line) { // сборка задачи из строки файла
+    std::vector<std::string> parts; // вектор для хранения кусочков строки
+    std::stringstream stream(line); // поток для чтения строки
+    std::string part; // временная переменная для кусочка
 
-    while (std::getline(stream, part, '|')) {
-        parts.push_back(part);
+    while (std::getline(stream, part, '|')) { // режем строку по разделителю '|'
+        parts.push_back(part); // складываем кусочки в вектор
     }
 
-    if (parts.size() != 6) {
-        throw std::runtime_error("Некорректный формат строки задачи.");
+    if (parts.size() != 6) { // если полей не ровно 6 — файл поврежден
+        throw std::runtime_error("Incorrect task string format."); // кидаем исключение (ошибку)
     }
 
-    return Task(
-        std::stoi(parts[0]),
-        parts[1],
-        parts[2],
-        std::stoi(parts[3]),
-        parts[4],
-        parts[5] == "1");
+    return Task( // вызываем конструктор и возвращаем собранную задачу
+        std::stoi(parts[0]), // конвертируем строку в int для ID
+        parts[1], // название
+        parts[2], // описание
+        std::stoi(parts[3]), // конвертируем строку в int для приоритета
+        parts[4], // дедлайн
+        parts[5] == "1" // если в конце "1" — ставим true, иначе false
+    );
 }
 
-std::string Task::priorityToString(int priority) {
-    if (priority == 1) {
-        return "низкий";
+std::string Task::priorityToString(int priority) { // перевод цифры приоритета в текст
+    if (priority == 1) { // если единица
+        return "low"; // возвращаем слово
     }
-    if (priority == 2) {
-        return "средний";
+    if (priority == 2) { // если двойка
+        return "medium"; // возвращаем слово
     }
-    if (priority == 3) {
-        return "высокий";
+    if (priority == 3) { // если тройка
+        return "high"; // возвращаем слово
     }
-    return "неизвестный";
+    return "unknown"; // заглушка для некорректных чисел
 }

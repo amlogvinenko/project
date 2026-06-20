@@ -1,17 +1,15 @@
-#include "Menu.h"
+#include "Menu.h"// подключение меню
 
-#include <clocale>
-#include <cstdlib>
-#include <iostream>
+#include <clocale>// работа с локалью
+#include <cstdlib>// системные команды
+#include <iostream>// ввод-вывод
 
-int main() {
-    std::setlocale(LC_ALL, "");
-
-#ifdef _WIN32
-    std::system("chcp 65001 > nul");
-#endif
-
-    Menu menu;
-    menu.run();
-    return 0;
+int main() {// главная функция
+    std::setlocale(LC_ALL, "");// настройка локали
+    #ifdef _WIN32
+        system("chcp 65001 > nul");
+    #endif
+    Menu menu;// создание меню
+    menu.run();// запуск меню
+    return 0;// успешное завершение
 }

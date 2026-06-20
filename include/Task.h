@@ -1,46 +1,46 @@
-#ifndef TASK_H
-#define TASK_H
+#ifndef TASK_H // защита
+#define TASK_H // защита
 
-#include <string>
+#include <string> // строки
 
-class Task {
-private:
-    int id;
-    std::string title;
-    std::string description;
-    int priority;
-    std::string deadline;
-    bool completed;
+class Task { // класс задачи
+private: // закрытая часть
+    int id; // id
+    std::string title; // название
+    std::string description; // описание
+    int priority; // приоритет
+    std::string deadline; // дедлайн
+    bool completed; // выполнено
 
-public:
-    Task();
-    Task(int id,
-         const std::string& title,
-         const std::string& description,
-         int priority,
-         const std::string& deadline,
-         bool completed = false);
+public: // открытая часть
+    Task(); // пустой конструктор
+    Task(int id, // id
+         const std::string& title, // название
+         const std::string& description, // описание
+         int priority, // приоритет
+         const std::string& deadline, // дедлайн
+         bool completed = false); // статус
 
-    int getId() const;
-    const std::string& getTitle() const;
-    const std::string& getDescription() const;
-    int getPriority() const;
-    const std::string& getDeadline() const;
-    bool isCompleted() const;
+    int getId() const; // получить id
+    const std::string& getTitle() const; // получить название
+    const std::string& getDescription() const; // получить описание
+    int getPriority() const; // получить приоритет
+    const std::string& getDeadline() const; // получить дедлайн
+    bool isCompleted() const; // проверить статус
 
-    void setId(int newId);
-    void setTitle(const std::string& newTitle);
-    void setDescription(const std::string& newDescription);
-    void setPriority(int newPriority);
-    void setDeadline(const std::string& newDeadline);
-    void setCompleted(bool newCompleted);
+    void setId(int newId); // задать id
+    void setTitle(const std::string& newTitle); // задать название
+    void setDescription(const std::string& newDescription); // задать описание
+    void setPriority(int newPriority); // задать приоритет
+    void setDeadline(const std::string& newDeadline); // задать дедлайн
+    void setCompleted(bool newCompleted); // задать статус
 
-    void markCompleted();
-    std::string toString() const;
-    std::string serialize() const;
+    void markCompleted(); // отметить
+    std::string toString() const; // в строку
+    std::string serialize() const; // для файла
 
-    static Task deserialize(const std::string& line);
-    static std::string priorityToString(int priority);
-};
+    static Task deserialize(const std::string& line); // из строки
+    static std::string priorityToString(int priority); // приоритет в текст
+}; // конец класса
 
-#endif
+#endif // конец защиты

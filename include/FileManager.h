@@ -1,15 +1,17 @@
-#ifndef FILEMANAGER_H
-#define FILEMANAGER_H
+#ifndef FILEMANAGER_H // защита
+#define FILEMANAGER_H // защита
 
-#include "Task.h"
+#include "Task.h" // задача
 
-#include <string>
-#include <vector>
+#include <string> // строка
+#include <vector> // массив
 
-class FileManager {
-public:
-    static bool saveTasks(const std::string& filename, const std::vector<Task>& tasks);
-    static bool loadTasks(const std::string& filename, std::vector<Task>& tasks);
-};
+class FileManager { // работа с файлами
+public: // методы
+    static bool saveTasks(const std::string& filename, // имя файла
+                          const std::vector<Task>& tasks); // сохранение задач
+    static bool loadTasks(const std::string& filename, // имя файла
+                          std::vector<Task>& tasks); // загрузка задач
+}; // конец класса
 
-#endif
+#endif // конец защиты

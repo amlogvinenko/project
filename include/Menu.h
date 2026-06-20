@@ -11,7 +11,8 @@ private:
     std::string filename;
 
 public:
-    explicit Menu(const std::string& filename = "data/tasks.txt");
+    //explicit-запрещает неявное преобразование типов, чтобы автоматов не было конструктором
+    explicit Menu(const std::string& filename = "data/tasks.txt");//
 
     void run();
     void showMainMenu() const;
